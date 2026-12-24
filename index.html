@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NO LITTERING – Bahasa Inggris Kelas VIII SMPIT Fajar Ilahi</title>
+  <style>
+    :root {
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-light: #dcfce7;
+      --blue: #0284c7;
+      --blue-light: #e0f2fe;
+      --yellow: #facc15;
+      --yellow-dark: #ca8a04;
+      --yellow-light: #fef9c3;
+      --white: #ffffff;
+      --bg: #f0fdf4;
+      --text: #1e293b;
+      --muted: #475569;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --shadow: 0 10px 25px rgba(22, 163, 74, 0.12);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* HEADER & NAV */
+    header {
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner { max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-icon { font-size: 2rem; background: var(--white); border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .brand h1 { font-size: 1.25rem; line-height: 1.2; }
+    .brand p { font-size: 0.8rem; opacity: 0.92; }
+
+    nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .nav-btn {
+      background: rgba(255,255,255,0.18); color: var(--white); border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.45rem 0.85rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--yellow); color: var(--text); border-color: var(--yellow); transform: translateY(-1px); }
+
+    /* CONTAINER & SECTIONS */
+    main { max-width: 1150px; width: 100%; margin: 1.5rem auto; padding: 0 1rem; flex: 1; }
+    .section { display: none; animation: fadeIn 0.35s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--white); border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow); margin-bottom: 1.5rem; border: 1px solid #e2e8f0;
+    }
+    .card h2 { color: var(--green-dark); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card h3 { color: var(--blue); margin: 1rem 0 0.5rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.2rem; font-size: 0.95rem; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; border: none; border-radius: 10px;
+      padding: 0.65rem 1.25rem; font-weight: 700; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
+    }
+    .btn-primary { background: var(--green); color: var(--white); }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-blue:hover { opacity: 0.9; }
+    .btn-yellow { background: var(--yellow); color: var(--text); }
+    .btn-yellow:hover { background: #eab308; }
+    .btn-outline { background: transparent; border: 2px solid var(--green); color: var(--green-dark); }
+    .btn-outline:hover { background: var(--green-light); }
+    .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; border-radius: 8px; }
+
+    .nav-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+      color: var(--white); border-radius: 24px; padding: 2.5rem 2rem; text-align: center;
+      box-shadow: var(--shadow); margin-bottom: 1.5rem;
+    }
+    .hero-badge { display: inline-block; background: var(--yellow); color: var(--text); padding: 0.3rem 1rem; border-radius: 999px; font-weight: 800; font-size: 0.85rem; margin-bottom: 1rem; }
+    .hero h2 { color: var(--white); font-size: 2.2rem; justify-content: center; margin-bottom: 0.5rem; }
+    .hero p { font-size: 1.05rem; max-width: 720px; margin: 0 auto 1.5rem; opacity: 0.95; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .compare-box { background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); border-radius: 16px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.3); }
+    .compare-box .big-emoji { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+
+    .tp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; }
+    .tp-item { background: var(--green-light); padding: 0.85rem 1rem; border-radius: 12px; border-left: 4px solid var(--green); font-size: 0.9rem; }
+
+    /* VOCAB GRID */
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .vocab-card {
+      background: var(--bg); border: 2px solid var(--green-light); border-radius: 14px; padding: 1.1rem;
+      text-align: center; transition: 0.2s;
+    }
+    .vocab-card:hover { transform: translateY(-3px); border-color: var(--green); box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
+    .vocab-emoji { font-size: 2.6rem; margin-bottom: 0.4rem; }
+    .vocab-word { font-size: 1.2rem; font-weight: 800; color: var(--green-dark); }
+    .vocab-meaning { color: var(--muted); font-size: 0.9rem; margin: 0.2rem 0 0.7rem; }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    th { background: var(--blue); color: var(--white); }
+    tr:nth-child(even) { background: #f8fafc; }
+
+    /* GRAMMAR BOXES */
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .info-box { padding: 1rem 1.2rem; border-radius: 12px; border-left: 5px solid var(--blue); background: var(--blue-light); }
+    .info-box.yellow { border-color: var(--yellow-dark); background: var(--yellow-light); }
+    .info-box.green { border-color: var(--green); background: var(--green-light); }
+
+    /* RECOUNT READING */
+    .reading-box { background: #f8fafc; border: 2px dashed var(--blue); border-radius: 14px; padding: 1.25rem; line-height: 1.8; }
+    .recount-part { margin-bottom: 0.85rem; padding: 0.65rem 0.9rem; border-radius: 10px; background: var(--white); border-left: 4px solid #cbd5e1; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-right: 0.4rem; }
+    .badge-green { background: var(--green-light); color: var(--green-dark); }
+    .badge-blue { background: var(--blue-light); color: var(--blue); }
+    .badge-yellow { background: var(--yellow-light); color: var(--yellow-dark); }
+    .badge-red { background: var(--danger-light); color: var(--danger); }
+
+    /* GAMES */
+    .game-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .game-panel { display: none; }
+    .game-panel.active { display: block; }
+    .dd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .drag-item { background: var(--yellow-light); border: 2px solid var(--yellow-dark); padding: 0.6rem 1rem; border-radius: 10px; font-weight: 700; cursor: grab; margin-bottom: 0.5rem; text-align: center; }
+    .drop-zone { background: #f1f5f9; border: 2px dashed var(--blue); padding: 0.65rem 1rem; border-radius: 10px; margin-bottom: 0.5rem; min-height: 46px; display: flex; justify-content: space-between; align-items: center; }
+    .drop-zone.correct { background: var(--green-light); border-color: var(--green); }
+    .drop-zone.wrong { background: var(--danger-light); border-color: var(--danger); }
+
+    .word-chip { display: inline-block; background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue); padding: 0.45rem 0.9rem; border-radius: 8px; margin: 0.25rem; cursor: pointer; font-weight: 700; }
+    .word-chip:hover { background: var(--blue); color: var(--white); }
+
+    /* QUIZ & FORM */
+    .q-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+    .q-options label { display: block; padding: 0.5rem 0.75rem; margin: 0.35rem 0; background: var(--white); border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; }
+    .q-options label:hover { background: var(--blue-light); }
+    .feedback { margin-top: 0.5rem; padding: 0.55rem 0.85rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; display: none; }
+    .feedback.ok { display: block; background: var(--green-light); color: var(--green-dark); }
+    .feedback.err { display: block; background: var(--danger-light); color: var(--danger); }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; margin-top: 0.3rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .stat-card { background: linear-gradient(135deg, var(--green-light), var(--blue-light)); padding: 1.1rem; border-radius: 14px; text-align: center; border: 1px solid #cbd5e1; }
+    .stat-card .num { font-size: 1.8rem; font-weight: 800; color: var(--green-dark); }
+    .stat-card .lbl { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    footer { text-align: center; padding: 1.25rem; background: var(--white); border-top: 1px solid #e2e8f0; color: var(--muted); font-size: 0.88rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🌿</div>
+      <div>
+        <h1>NO LITTERING</h1>
+        <p>Bahasa Inggris Kelas VIII • SMPIT FAJAR ILAHI</p>
+      </div>
+    </div>
+    <nav id="mainNav">
+      <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+      <button class="nav-btn" onclick="showSection('vocab')">📚 Vocabulary</button>
+      <button class="nav-btn" onclick="showSection('past')">⏳ Simple Past</button>
+      <button class="nav-btn" onclick="showSection('recount')">📖 Recount Text</button>
+      <button class="nav-btn" onclick="showSection('games')">🎮 Games</button>
+      <button class="nav-btn" onclick="showSection('quiz')">📝 Quiz</button>
+      <button class="nav-btn" onclick="showSection('report')">📊 Report</button>
+      <button class="nav-btn" onclick="showSection('teacher')">👩‍🏫 Teacher</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- A. HOME -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <span class="hero-badge">CHAPTER 4 • KURIKULUM MERDEKA</span>
+      <h2>NO LITTERING – Let's Keep Our Environment Clean!</h2>
+      <p>Media Pembelajaran Interaktif Bahasa Inggris Kelas VIII untuk memahami kosakata lingkungan, <strong>Simple Past Tense</strong>, dan <strong>Recount Text</strong> secara menyenangkan.</p>
+
+      <div class="compare-grid">
+        <div class="compare-box">
+          <span class="big-emoji">🌳✨🏞️</span>
+          <h3>Clean Environment</h3>
+          <p>Air segar, sekolah bersih, sungai jernih, dan hidup sehat tanpa sampah berserakan.</p>
+        </div>
+        <div class="compare-box">
+          <span class="big-emoji">🗑️🏭🌊</span>
+          <h3>Polluted Environment</h3>
+          <p>Sampah plastik menumpuk, sungai tercemar, bau tidak sedap, dan mengancam ekosistem.</p>
+        </div>
+      </div>
+
+      <p style="font-size:0.95rem; margin-bottom:1.25rem;">
+        <strong>Pengembang:</strong> Ratna Susanty, S.Pd., Gr., M.Pd. &nbsp;|&nbsp; <strong>Sekolah:</strong> SMPIT FAJAR ILAHI
+      </p>
+      <button class="btn btn-yellow" onclick="showSection('vocab')">🚀 START LEARNING</button>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Tujuan Pembelajaran</h2>
+      <p class="subtitle">Capaian Pembelajaran: Peserta didik memahami <em>Simple Past Tense</em> serta <em>Recount Text</em>.</p>
+      <div class="tp-grid">
+        <div class="tp-item">1. Mengidentifikasi kosakata tentang sampah dan lingkungan.</div>
+        <div class="tp-item">2. Menjelaskan dampak sampah terhadap lingkungan.</div>
+        <div class="tp-item">3. Memahami penggunaan <em>Simple Past Tense</em>.</div>
+        <div class="tp-item">4. Membedakan <em>regular</em> dan <em>irregular verbs</em>.</div>
+        <div class="tp-item">5. Mengidentifikasi struktur <em>Recount Text</em>.</div>
+        <div class="tp-item">6. Membaca & memahami <em>Recount Text</em> kejadian masa lalu.</div>
+        <div class="tp-item">7. Menulis <em>Recount Text</em> sederhana tentang menjaga lingkungan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B. VOCABULARY -->
+  <section id="vocab" class="section">
+    <div class="card">
+      <h2>📚 Let's Learn Vocabulary</h2>
+      <p class="subtitle">Klik tombol <strong>🔊 Dengarkan</strong> untuk mendengar pengucapan Bahasa Inggris (English pronunciation).</p>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="showSection('home')">⬅️ Beranda</button>
+        <button class="btn btn-primary" onclick="showSection('past')">Berikutnya: Simple Past ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. SIMPLE PAST TENSE -->
+  <section id="past" class="section">
+    <div class="card">
+      <h2>⏳ Simple Past Tense</h2>
+      <p class="subtitle">Digunakan untuk menyatakan kejadian atau aktivitas yang sudah terjadi dan selesai di masa lampau.</p>
+
+      <div class="info-grid">
+        <div class="info-box green">
+          <strong>Fungsi Utama:</strong>
+          <ul style="margin-left:1.1rem; margin-top:0.4rem;">
+            <li>Menceritakan kejadian masa lalu.</li>
+            <li>Menjadi tenses utama dalam <em>Recount Text</em>.</li>
+          </ul>
+        </div>
+        <div class="info-box yellow">
+          <strong>Time Expressions (Keterangan Waktu):</strong>
+          <p style="margin-top:0.4rem;"><em>yesterday</em> (kemarin), <em>last week</em> (minggu lalu), <em>two days ago</em> (dua hari lalu), <em>last month</em> (bulan lalu).</p>
+        </div>
+      </div>
+
+      <h3>Rumus Verbal & Nominal</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bentuk</th><th>Verbal (Menggunakan Kata Kerja)</th><th>Nominal (Menggunakan was / were)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>(+) Positif</strong></td><td>S + Verb 2 + O</td><td>S + was / were + Adj / Noun / Adv</td></tr>
+            <tr><td><strong>(-) Negatif</strong></td><td>S + did not (didn't) + Verb 1 + O</td><td>S + was / were + not + Adj / Noun / Adv</td></tr>
+            <tr><td><strong>(?) Interogatif</strong></td><td>Did + S + Verb 1 + O ?</td><td>Was / Were + S + Adj / Noun / Adv ?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        💡 <strong>Was</strong> untuk <em>I, He, She, It, Singular</em>. <strong>Were</strong> untuk <em>You, We, They, Plural</em>.
+      </p>
+
+      <h3>Contoh Kalimat (Klik untuk Audio)</h3>
+      <div id="pastExamples"></div>
+
+      <h3>Tabel Verb 1, Verb 2, dan Artinya</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Verb 1 (Base)</th><th>Verb 2 (Past)</th><th>Jenis</th><th>Arti</th><th>Audio</th></tr></thead>
+          <tbody id="verbTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="showSection('vocab')">⬅️ Vocabulary</button>
+        <button class="btn btn-primary" onclick="showSection('recount')">Berikutnya: Recount Text ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- D. RECOUNT TEXT -->
+  <section id="recount" class="section">
+    <div class="card">
+      <h2>📖 Recount Text</h2>
+      <p class="subtitle"><strong>Definition:</strong> Teks yang menceritakan kembali kejadian atau pengalaman yang telah terjadi di masa lalu.</p>
+
+      <div class="info-grid">
+        <div class="info-box green"><strong>Social Function:</strong> Menghibur atau memberikan informasi kepada pembaca mengenai peristiwa di masa lampau.</div>
+        <div class="info-box"><strong>Generic Structure:</strong><br/>1. Orientation (Pengenalan)<br/>2. Events (Rangkaian kejadian)<br/>3. Reorientation (Kesimpulan/kesan)</div>
+        <div class="info-box yellow"><strong>Language Features:</strong><br/>• Simple Past Tense<br/>• Time connectives (<em>first, then, finally</em>)<br/>• Action verbs</div>
+      </div>
+
+      <h3>Bacaan: "Cleaning Our School Environment"</h3>
+      <div class="reading-box">
+        <div class="recount-part" id="rp1">
+          Last Saturday morning, all Grade VIII students at SMPIT Fajar Ilahi held a clean-up day at school. Our English teacher, Mrs. Ratna, led the activity in the school yard.
+        </div>
+        <div class="recount-part" id="rp2">
+          First, we divided into four groups and wore gloves. My group picked up plastic waste and dry leaves around the garden. Another group swept the classrooms and cleaned the dustbins. After that, we separated organic garbage from recyclable plastic bottles. We put them into different colored bins so the school could recycle them properly.
+        </div>
+        <div class="recount-part" id="rp3">
+          Finally, at 10 a.m., our school looked very clean and fresh. We felt tired, but we were very proud and happy. Keeping our environment clean is everyone's responsibility!
+        </div>
+        <button class="btn btn-blue btn-sm" onclick="speakText('Last Saturday morning, all Grade VIII students at SMPIT Fajar Ilahi held a clean-up day at school. Our English teacher, Mrs. Ratna, led the activity in the school yard. First, we divided into four groups and wore gloves. My group picked up plastic waste and dry leaves around the garden. Another group swept the classrooms and cleaned the dustbins. After that, we separated organic garbage from recyclable plastic bottles. Finally, at 10 a.m., our school looked very clean and fresh. We felt tired, but we were very proud and happy.')">🔊 Dengarkan Bacaan</button>
+      </div>
+
+      <h3>Latihan: Identifikasi Struktur Teks</h3>
+      <p class="subtitle">Pilih bagian struktur yang tepat untuk setiap paragraf di atas:</p>
+      <div class="q-card">
+        <label><strong>Paragraf 1:</strong> "Last Saturday morning, all Grade VIII students..."</label>
+        <select id="rec1">
+          <option value="">-- Pilih --</option>
+          <option value="Orientation">Orientation</option>
+          <option value="Events">Events</option>
+          <option value="Reorientation">Reorientation</option>
+        </select>
+        <label style="margin-top:0.6rem; display:block;"><strong>Paragraf 2:</strong> "First, we divided into four groups..."</label>
+        <select id="rec2">
+          <option value="">-- Pilih --</option>
+          <option value="Orientation">Orientation</option>
+          <option value="Events">Events</option>
+          <option value="Reorientation">Reorientation</option>
+        </select>
+        <label style="margin-top:0.6rem; display:block;"><strong>Paragraf 3:</strong> "Finally, at 10 a.m., our school looked very clean..."</label>
+        <select id="rec3">
+          <option value="">-- Pilih --</option>
+          <option value="Orientation">Orientation</option>
+          <option value="Events">Events</option>
+          <option value="Reorientation">Reorientation</option>
+        </select>
+        <div style="margin-top:0.8rem;">
+          <button class="btn btn-primary btn-sm" onclick="checkRecountStructure()">Cek Jawaban</button>
+        </div>
+        <div id="recFeedback" class="feedback"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="showSection('past')">⬅️ Simple Past</button>
+        <button class="btn btn-primary" onclick="showSection('games')">Berikutnya: Interactive Games ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. INTERACTIVE GAMES -->
+  <section id="games" class="section">
+    <div class="card">
+      <h2>🎮 Interactive Games</h2>
+      <p class="subtitle">Mainkan 5 permainan seru untuk melatih kosakata dan Simple Past Tense! Skor permainan otomatis masuk ke Laporan Nilai.</p>
+
+      <div class="game-tabs">
+        <button class="btn btn-blue btn-sm" onclick="showGame('g1')">1. Drag & Drop Verb</button>
+        <button class="btn btn-blue btn-sm" onclick="showGame('g2')">2. Word Matching</button>
+        <button class="btn btn-blue btn-sm" onclick="showGame('g3')">3. Sentence Builder</button>
+        <button class="btn btn-blue btn-sm" onclick="showGame('g4')">4. True or False</button>
+        <button class="btn btn-blue btn-sm" onclick="showGame('g5')">5. Fill in the Blank</button>
+      </div>
+
+      <!-- Game 1: Drag & Drop -->
+      <div id="g1" class="game-panel active">
+        <h3>1. Drag and Drop: Pasangkan Verb 1 dengan Verb 2</h3>
+        <p class="subtitle">Tarik kata kerja bentuk kedua (Verb 2) di kanan ke kotak Verb 1 di kiri (atau klik Verb 2 lalu klik kotak Verb 1 untuk pengguna HP).</p>
+        <div class="dd-grid">
+          <div id="dropTargets"></div>
+          <div id="dragSources"></div>
+        </div>
+        <div id="g1Feedback" class="feedback"></div>
+      </div>
+
+      <!-- Game 2: Word Matching -->
+      <div id="g2" class="game-panel">
+        <h3>2. Word Matching: Pasangkan Kosakata dengan Ikon/Gambar</h3>
+        <div id="matchContainer"></div>
+        <button class="btn btn-primary btn-sm" onclick="checkMatching()">Cek Jawaban Matching</button>
+        <div id="g2Feedback" class="feedback"></div>
+      </div>
+
+      <!-- Game 3: Sentence Builder -->
+      <div id="g3" class="game-panel">
+        <h3>3. Sentence Builder: Susun Kata Menjadi Kalimat Simple Past</h3>
+        <p class="subtitle">Klik kata-kata di bawah ini sesuai urutan yang benar:</p>
+        <div id="sbTarget" style="min-height:48px; background:var(--green-light); border:2px dashed var(--green); border-radius:10px; padding:0.6rem; margin-bottom:0.8rem; font-weight:700;"></div>
+        <div id="sbPool"></div>
+        <div style="margin-top:0.8rem; display:flex; gap:0.5rem;">
+          <button class="btn btn-primary btn-sm" onclick="checkSentenceBuilder()">Cek Kalimat</button>
+          <button class="btn btn-outline btn-sm" onclick="resetSentenceBuilder()">Reset</button>
+        </div>
+        <div id="g3Feedback" class="feedback"></div>
+      </div>
+
+      <!-- Game 4: True or False -->
+      <div id="g4" class="game-panel">
+        <h3>4. True or False: Tentukan Pernyataan Benar atau Salah</h3>
+        <div id="tfContainer"></div>
+        <div id="g4Feedback" class="feedback"></div>
+      </div>
+
+      <!-- Game 5: Fill in the Blank -->
+      <div id="g5" class="game-panel">
+        <h3>5. Fill in the Blank: Lengkapi dengan Kata Kerja Bentuk Kedua (Verb 2)</h3>
+        <div id="fibContainer"></div>
+        <button class="btn btn-primary btn-sm" onclick="checkFIB()">Cek Jawaban</button>
+        <div id="g5Feedback" class="feedback"></div>
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="showSection('recount')">⬅️ Recount Text</button>
+        <button class="btn btn-primary" onclick="showSection('quiz')">Berikutnya: Quiz & Evaluation ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- F. QUIZ & EVALUATION -->
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2>📝 Quiz and Evaluation</h2>
+      <p class="subtitle">Isi identitas siswa terlebih dahulu, lalu kerjakan soal pilihan ganda, isian, uraian, dan tugas menulis Recount Text.</p>
+
+      <div class="info-grid">
+        <div>
+          <label><strong>Nama Siswa *</strong></label>
+          <input type="text" id="studentName" placeholder="Contoh: Ahmad Fauzan" />
+        </div>
+        <div>
+          <label><strong>Kelas *</strong></label>
+          <select id="studentClass">
+            <option value="VIII-A">VIII-A</option>
+            <option value="VIII-B">VIII-B</option>
+            <option value="VIII-C">VIII-C</option>
+            <option value="VIII-D">VIII-D</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>Bagian A: 10 Soal Pilihan Ganda – Simple Past Tense</h3>
+      <div id="quizPastContainer"></div>
+
+      <h3>Bagian B: 5 Soal Pilihan Ganda – Recount Text</h3>
+      <div id="quizRecountContainer"></div>
+
+      <h3>Bagian C: 5 Soal Melengkapi Kalimat (Isian Verb 2)</h3>
+      <div id="quizFillContainer"></div>
+
+      <h3>Bagian D: 2 Soal Uraian</h3>
+      <div class="q-card">
+        <p><strong>1.</strong> Mengapa membuang sampah sembarangan (<em>littering</em>) berbahaya bagi lingkungan? (Jelaskan singkat)</p>
+        <textarea id="essay1" rows="2" placeholder="Tulis jawabanmu di sini..."></textarea>
+      </div>
+      <div class="q-card">
+        <p><strong>2.</strong> Sebutkan 3 struktur utama dari <em>Recount Text</em> beserta penjelasan singkatnya!</p>
+        <textarea id="essay2" rows="2" placeholder="Tulis jawabanmu di sini..."></textarea>
+      </div>
+
+      <h3>Bagian E: 1 Tugas Menulis Recount Text</h3>
+      <div class="q-card">
+        <p><strong>Tugas Menulis:</strong> Tulislah sebuah <em>Recount Text</em> sederhana (minimal 3 kalimat) tentang pengalamanmu menjaga kebersihan di sekolah atau di rumah menggunakan <strong>Simple Past Tense</strong>.</p>
+        <textarea id="writingTask" rows="5" placeholder="Last Sunday, my family and I cleaned our house..."></textarea>
+      </div>
+
+      <button class="btn btn-primary" onclick="submitEvaluation()">✅ Selesai & Hitung Nilai Otomatis</button>
+      <div id="quizSummary" class="feedback" style="margin-top:1rem; font-size:1rem;"></div>
+
+      <div class="nav-footer">
+        <button class="btn btn-outline" onclick="showSection('games')">⬅️ Games</button>
+        <button class="btn btn-primary" onclick="showSection('report')">Lihat Laporan Nilai ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. STUDENT SCORE REPORT -->
+  <section id="report" class="section">
+    <div class="card">
+      <h2>📊 Student Score Report</h2>
+      <p class="subtitle">Rekap nilai otomatis siswa. Klik tombol di bawah untuk mengunduh laporan dalam format Excel (.xls/.xlsx) atau CSV.</p>
+
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:1rem;">
+        <button class="btn btn-primary btn-sm" onclick="exportExcel()">📥 Unduh Excel (.xls)</button>
+        <button class="btn btn-blue btn-sm" onclick="exportCSV()">📥 Unduh CSV (.csv)</button>
+        <button class="btn btn-yellow btn-sm" onclick="sendLatestToGoogleSheets()">☁️ Kirim ke Google Sheets</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Siswa</th>
+              <th>Kelas</th>
+              <th>Nilai Kuis</th>
+              <th>Nilai Latihan</th>
+              <th>Nilai Menulis</th>
+              <th>Nilai Akhir</th>
+              <th>Predikat</th>
+              <th>Status (KKTP 75)</th>
+            </tr>
+          </thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. TEACHER DASHBOARD -->
+  <section id="teacher" class="section">
+    <div class="card">
+      <h2>👩‍🏫 Teacher Dashboard – SMPIT FAJAR ILAHI</h2>
+      <p class="subtitle">Panel monitoring khusus guru: <strong>Ratna Susanty, S.Pd., Gr., M.Pd.</strong></p>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num" id="statCount">0</div><div class="lbl">Total Siswa</div></div>
+        <div class="stat-card"><div class="num" id="statAvg">0</div><div class="lbl">Rata-rata Kelas</div></div>
+        <div class="stat-card"><div class="num" id="statMax">0</div><div class="lbl">Nilai Tertinggi</div></div>
+        <div class="stat-card"><div class="num" id="statMin">0</div><div class="lbl">Nilai Terendah</div></div>
+        <div class="stat-card"><div class="num" id="statPass">0</div><div class="lbl">Tuntas (≥75)</div></div>
+        <div class="stat-card"><div class="num" id="statFail">0</div><div class="lbl">Belum Tuntas</div></div>
+      </div>
+
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin:1rem 0;">
+        <button class="btn btn-primary btn-sm" onclick="exportExcel()">📥 Download Laporan Excel</button>
+        <button class="btn btn-blue btn-sm" onclick="exportCSV()">📥 Download Laporan CSV</button>
+        <button class="btn btn-outline btn-sm" onclick="clearAllRecords()">🗑️ Reset Data Lokal</button>
+      </div>
+
+      <div class="info-box yellow">
+        <strong>Integrasi Google Workspace (Google Docs & Sheets):</strong>
+        <p style="font-size:0.88rem; margin-top:0.35rem;">
+          • <strong>Google Sheets:</strong> Hasil evaluasi siswa dapat dikirim otomatis ke Google Sheets melalui <code>GOOGLE_SCRIPT_URL</code> di dalam kode.<br/>
+          • <strong>Google Docs:</strong> Anda dapat menyimpan materi Chapter 4 ke Google Docs dan menautkan link-nya di sini.<br/>
+          • <em>Catatan keamanan:</em> Tidak ada password, API key, atau kredensial pribadi yang disimpan di dalam kode publik ini.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>NO LITTERING – Let's Keep Our Environment Clean!</strong><br/>
+  Dikembangkan oleh <strong>Ratna Susanty, S.Pd., Gr., M.Pd.</strong> • Bahasa Inggris Kelas VIII • SMPIT FAJAR ILAHI
+</footer>
+
+<script>
+  // ==========================================================
+  // KONFIGURASI INTEGRASI GOOGLE APPS SCRIPT
+  // ==========================================================
+  const GOOGLE_SCRIPT_URL = "[MASUKKAN_URL_WEB_APP_GOOGLE_APPS_SCRIPT]";
+
+  // DATA STORAGE (LOCAL STORAGE)
+  const STORAGE_KEY = "smpit_fajar_ilahi_ch4_records";
+  let studentPracticeScore = 80; // default latihan dari games/recount
+
+  // NAVIGASI
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const btn = Array.from(document.querySelectorAll('.nav-btn')).find(b => b.getAttribute('onclick').includes(id));
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 'report' || id === 'teacher') renderReports();
+  }
+
+  function showGame(id) {
+    document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // AUDIO PRONUNCIATION (WEB SPEECH API)
+  function speakText(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    } else {
+      alert('Browser Anda tidak mendukung fitur audio pengucapan.');
+    }
+  }
+
+  // B. VOCABULARY DATA
+  const vocabData = [
+    { word: "Litter", meaning: "Sampah berserakan / membuang sampah sembarangan", icon: "🚮" },
+    { word: "Garbage", meaning: "Sampah rumah tangga", icon: "🗑️" },
+    { word: "Rubbish", meaning: "Sampah / kotoran", icon: "🧹" },
+    { word: "Plastic waste", meaning: "Sampah plastik", icon: "🧴" },
+    { word: "Recycling", meaning: "Daur ulang", icon: "♻️" },
+    { word: "Pollution", meaning: "Polusi / pencemaran", icon: "🏭" },
+    { word: "Environment", meaning: "Lingkungan", icon: "🌍" },
+    { word: "Dustbin", meaning: "Tempat sampah", icon: "🧺" },
+    { word: "Clean", meaning: "Bersih", icon: "✨" },
+    { word: "Dirty", meaning: "Kotor", icon: "🤢" }
+  ];
+
+  const vGrid = document.getElementById('vocabGrid');
+  vocabData.forEach(v => {
+    vGrid.innerHTML += `
+      <div class="vocab-card">
+        <div class="vocab-emoji">${v.icon}</div>
+        <div class="vocab-word">${v.word}</div>
+        <div class="vocab-meaning">${v.meaning}</div>
+        <button class="btn btn-blue btn-sm" onclick="speakText('${v.word}')">🔊 Dengarkan</button>
+      </div>`;
+  });
+
+  // C. SIMPLE PAST EXAMPLES & VERB TABLE
+  const pastExamplesData = [
+    "The students cleaned the classroom yesterday.",
+    "We threw the rubbish into the bin.",
+    "They did not litter the school yard.",
+    "Did you recycle the plastic bottles?",
+    "The river was dirty last year."
+  ];
+  const pEx = document.getElementById('pastExamples');
+  pastExamplesData.forEach((s, i) => {
+    pEx.innerHTML += `
+      <div class="q-card" style="display:flex; justify-content:space-between; align-items:center; gap:0.8rem;">
+        <span><strong>${i+1}.</strong> ${s}</span>
+        <button class="btn btn-yellow btn-sm" onclick="speakText('${s}')">🔊</button>
+      </div>`;
+  });
+
+  const verbsData = [
+    { v1: "clean", v2: "cleaned", type: "Regular", mean: "membersihkan" },
+    { v1: "recycle", v2: "recycled", type: "Regular", mean: "mendaur ulang" },
+    { v1: "collect", v2: "collected", type: "Regular", mean: "mengumpulkan" },
+    { v1: "sweep", v2: "swept", type: "Irregular", mean: "menyapu" },
+    { v1: "throw", v2: "threw", type: "Irregular", mean: "membuang / melempar" },
+    { v1: "put", v2: "put", type: "Irregular", mean: "meletakkan" },
+    { v1: "see", v2: "saw", type: "Irregular", mean: "melihat" },
+    { v1: "feel", v2: "felt", type: "Irregular", mean: "merasa" }
+  ];
+  const vBody = document.getElementById('verbTableBody');
+  verbsData.forEach(v => {
+    vBody.innerHTML += `
+      <tr>
+        <td><strong>${v.v1}</strong></td>
+        <td><strong>${v.v2}</strong></td>
+        <td><span class="badge ${v.type === 'Regular' ? 'badge-green' : 'badge-yellow'}">${v.type}</span></td>
+        <td>${v.mean}</td>
+        <td><button class="btn btn-blue btn-sm" onclick="speakText('${v.v1}, ${v.v2}')">🔊</button></td>
+      </tr>`;
+  });
+
+  // D. RECOUNT STRUCTURE CHECK
+  function checkRecountStructure() {
+    const r1 = document.getElementById('rec1').value;
+    const r2 = document.getElementById('rec2').value;
+    const r3 = document.getElementById('rec3').value;
+    const fb = document.getElementById('recFeedback');
+    if (r1 === 'Orientation' && r2 === 'Events' && r3 === 'Reorientation') {
+      fb.className = 'feedback ok';
+      fb.textContent = '🎉 Hebat! Semua struktur Recount Text benar: Orientation → Events → Reorientation.';
+      studentPracticeScore = Math.max(studentPracticeScore, 90);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = '💡 Belum tepat. Urutan yang benar: Paragraf 1 = Orientation (kapan/siapa/di mana), Paragraf 2 = Events (kegiatan), Paragraf 3 = Reorientation (penutup/perasaan).';
+    }
+  }
+
+  // E1. DRAG & DROP
+  const ddPairs = [
+    { v1: "clean", v2: "cleaned" },
+    { v1: "throw", v2: "threw" },
+    { v1: "sweep", v2: "swept" },
+    { v1: "recycle", v2: "recycled" }
+  ];
+  let selectedDrag = null;
+  let ddScore = 0;
+
+  function initDD() {
+    const dt = document.getElementById('dropTargets');
+    const ds = document.getElementById('dragSources');
+    dt.innerHTML = ''; ds.innerHTML = '';
+    ddPairs.forEach(p => {
+      dt.innerHTML += `<div class="drop-zone" data-ans="${p.v2}" ondragover="event.preventDefault()" ondrop="handleDrop(event, this)" onclick="handleTapDrop(this)"><span>Verb 1: <strong>${p.v1}</strong></span><span class="dropped">...</span></div>`;
+    });
+    const shuffled = [...ddPairs].sort(() => Math.random() - 0.5);
+    shuffled.forEach(p => {
+      ds.innerHTML += `<div class="drag-item" draggable="true" ondragstart="event.dataTransfer.setData('text', '${p.v2}')" onclick="selectTapDrag(this, '${p.v2}')">${p.v2}</div>`;
+    });
+  }
+  function selectTapDrag(el, val) {
+    document.querySelectorAll('.drag-item').forEach(d => d.style.outline = 'none');
+    el.style.outline = '3px solid var(--blue)';
+    selectedDrag = val;
+  }
+  function handleTapDrop(zone) {
+    if (!selectedDrag) return;
+    evaluateDrop(zone, selectedDrag);
+    selectedDrag = null;
+  }
+  function handleDrop(e, zone) {
+    e.preventDefault();
+    evaluateDrop(zone, e.dataTransfer.getData('text'));
+  }
+  function evaluateDrop(zone, val) {
+    const fb = document.getElementById('g1Feedback');
+    if (zone.dataset.ans === val) {
+      zone.classList.add('correct');
+      zone.classList.remove('wrong');
+      zone.querySelector('.dropped').textContent = val + ' ✅';
+      ddScore++;
+      fb.className = 'feedback ok';
+      fb.textContent = '🎉 Benar! Pasangan kata kerja tepat.';
+    } else {
+      zone.classList.add('wrong');
+      fb.className = 'feedback err';
+      fb.textContent = '❌ Kurang tepat, coba lagi!';
+    }
+  }
+  initDD();
+
+  // E2. WORD MATCHING
+  const matchItems = [
+    { icon: "♻️", ans: "Recycling" },
+    { icon: "🧺", ans: "Dustbin" },
+    { icon: "🧴", ans: "Plastic waste" },
+    { icon: "🌍", ans: "Environment" }
+  ];
+  const mc = document.getElementById('matchContainer');
+  matchItems.forEach((m, i) => {
+    mc.innerHTML += `
+      <div class="q-card" style="display:flex; align-items:center; gap:1rem;">
+        <span style="font-size:2rem;">${m.icon}</span>
+        <select id="match_${i}" style="max-width:220px;">
+          <option value="">-- Pilih Kata --</option>
+          <option value="Recycling">Recycling</option>
+          <option value="Dustbin">Dustbin</option>
+          <option value="Plastic waste">Plastic waste</option>
+          <option value="Environment">Environment</option>
+        </select>
+      </div>`;
+  });
+  function checkMatching() {
+    let ok = 0;
+    matchItems.forEach((m, i) => { if (document.getElementById('match_' + i).value === m.ans) ok++; });
+    const fb = document.getElementById('g2Feedback');
+    fb.className = ok === matchItems.length ? 'feedback ok' : 'feedback err';
+    fb.textContent = `Kamu benar ${ok} dari ${matchItems.length}!`;
+  }
+
+  // E3. SENTENCE BUILDER
+  const sbWords = ["cleaned", "The", "classroom", "yesterday.", "students", "the"];
+  const sbAnswer = "The students cleaned the classroom yesterday.";
+  let sbChosen = [];
+  function renderSB() {
+    document.getElementById('sbTarget').textContent = sbChosen.join(' ') || '(Klik kata di bawah)';
+    const pool = document.getElementById('sbPool');
+    pool.innerHTML = '';
+    sbWords.forEach((w, idx) => {
+      if (!sbChosen.includes(w) || (w === 'the' && sbChosen.filter(x => x === w).length < 1)) {
+        pool.innerHTML += `<span class="word-chip" onclick="pickSB('${w}')">${w}</span>`;
+      }
+    });
+  }
+  function pickSB(w) { sbChosen.push(w); renderSB(); }
+  function resetSentenceBuilder() { sbChosen = []; document.getElementById('g3Feedback').style.display='none'; renderSB(); }
+  function checkSentenceBuilder() {
+    const fb = document.getElementById('g3Feedback');
+    if (sbChosen.join(' ') === sbAnswer) {
+      fb.className = 'feedback ok';
+      fb.textContent = '🎉 Sempurna! Kalimat Simple Past kamu benar.';
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = '❌ Susunan belum tepat. Petunjuk: Subject + Verb 2 + Object + Time.';
+    }
+  }
+  renderSB();
+
+  // E4. TRUE OR FALSE
+  const tfData = [
+    { q: "We should throw plastic waste into the river.", ans: false, exp: "Salah! Sampah plastik tidak boleh dibuang ke sungai." },
+    { q: "Simple Past Tense uses Verb 2 for positive verbal sentences.", ans: true, exp: "Benar! Rumus positif: S + Verb 2 + O." }
+  ];
+  const tfc = document.getElementById('tfContainer');
+  tfData.forEach((t, i) => {
+    tfc.innerHTML += `
+      <div class="q-card">
+        <p><strong>${i+1}.</strong> ${t.q}</p>
+        <div style="margin-top:0.5rem; display:flex; gap:0.5rem;">
+          <button class="btn btn-primary btn-sm" onclick="checkTF(${i}, true)">True</button>
+          <button class="btn btn-outline btn-sm" onclick="checkTF(${i}, false)">False</button>
+        </div>
+      </div>`;
+  });
+  function checkTF(i, val) {
+    const fb = document.getElementById('g4Feedback');
+    if (val === tfData[i].ans) {
+      fb.className = 'feedback ok'; fb.textContent = '✅ Benar! ' + tfData[i].exp;
+    } else {
+      fb.className = 'feedback err'; fb.textContent = '❌ Kurang tepat. ' + tfData[i].exp;
+    }
+  }
+
+  // E5. FILL IN THE BLANK
+  const fibData = [
+    { pre: "Yesterday, we", post: "the school yard. (clean)", ans: "cleaned" },
+    { pre: "Rina", post: "the rubbish into the dustbin. (throw)", ans: "threw" }
+  ];
+  const fibc = document.getElementById('fibContainer');
+  fibData.forEach((f, i) => {
+    fibc.innerHTML += `<div class="q-card">${f.pre} <input type="text" id="fib_${i}" style="width:140px; display:inline-block;" placeholder="Verb 2"/> ${f.post}</div>`;
+  });
+  function checkFIB() {
+    let ok = 0;
+    fibData.forEach((f, i) => {
+      if (document.getElementById('fib_' + i).value.trim().toLowerCase() === f.ans) ok++;
+    });
+    const fb = document.getElementById('g5Feedback');
+    fb.className = ok === fibData.length ? 'feedback ok' : 'feedback err';
+    fb.textContent = `Benar ${ok} dari ${fibData.length} soal!`;
+  }
+
+  // F. QUIZ DATA (10 Simple Past + 5 Recount + 5 Fill)
+  const pastMCQs = [
+    { q: "The students ___ the classroom yesterday.", opts: ["clean", "cleaned", "cleaning", "cleans"], ans: 1, exp: "Gunakan Verb 2 (cleaned) karena ada kata 'yesterday'." },
+    { q: "We ___ the rubbish into the bin two hours ago.", opts: ["throw", "throws", "threw", "throwing"], ans: 2, exp: "Verb 2 dari throw adalah threw (irregular verb)." },
+    { q: "They did not ___ the school yard.", opts: ["litter", "littered", "littering", "litters"], ans: 0, exp: "Setelah 'did not', kata kerja kembali ke Verb 1." },
+    { q: "___ you recycle the plastic bottles last week?", opts: ["Do", "Does", "Did", "Were"], ans: 2, exp: "Pertanyaan verbal lampau menggunakan 'Did'." },
+    { q: "The river ___ dirty last year.", opts: ["is", "are", "was", "were"], ans: 2, exp: "Subjek tunggal (The river) lampau menggunakan 'was'." },
+    { q: "My friends ___ very happy after cleaning the park.", opts: ["was", "were", "is", "are"], ans: 1, exp: "Subjek jamak (My friends) lampau menggunakan 'were'." },
+    { q: "She ___ a plastic bottle on the floor yesterday.", opts: ["see", "saw", "seen", "seeing"], ans: 1, exp: "Verb 2 dari see adalah saw." },
+    { q: "Which one is a time expression for Simple Past Tense?", opts: ["tomorrow", "now", "last month", "every day"], ans: 2, exp: "'last month' menunjukkan masa lalu." },
+    { q: "I ___ the floor with a broom this morning.", opts: ["sweep", "swept", "sweeped", "sweeping"], ans: 1, exp: "Verb 2 dari sweep adalah swept." },
+    { q: "We didn't ___ any rubbish in the garden.", opts: ["find", "found", "finding", "finds"], ans: 0, exp: "Setelah 'didn't', gunakan Verb 1 (find)." }
+  ];
+
+  const recountMCQs = [
+    { q: "What is the social function of Recount Text?", opts: ["To describe a place", "To retell past events", "To tell how to make something", "To persuade readers"], ans: 1, exp: "Recount text bertujuan menceritakan kembali kejadian masa lalu." },
+    { q: "Which part introduces the characters, time, and place?", opts: ["Orientation", "Events", "Reorientation", "Resolution"], ans: 0, exp: "Orientation mengenalkan siapa, kapan, dan di mana." },
+    { q: "What tense is mostly used in Recount Text?", opts: ["Simple Present", "Simple Future", "Simple Past Tense", "Present Continuous"], ans: 2, exp: "Recount text menggunakan Simple Past Tense." },
+    { q: "Where do you find the writer's feeling at the end of the story?", opts: ["Title", "Orientation", "Events", "Reorientation"], ans: 3, exp: "Reorientation berisi penutup atau perasaan penulis." },
+    { q: "Which word is a time connective commonly used in Recount Text?", opts: ["Beautiful", "Finally", "Dustbin", "Dirty"], ans: 1, exp: "'Finally' adalah kata penghubung urutan waktu." }
+  ];
+
+  const fillQuiz = [
+    { pre: "Yesterday, Budi", post: "(pick up) the plastic waste.", ans: "picked up" },
+    { pre: "Last week, we", post: "(collect) old newspapers.", ans: "collected" },
+    { pre: "She", post: "(put) the bottles into the recycling bin.", ans: "put" },
+    { pre: "The park", post: "(be) very clean after the event.", ans: "was" },
+    { pre: "They", post: "(feel) proud of their clean school.", ans: "felt" }
+  ];
+
+  function renderQuiz() {
+    const qp = document.getElementById('quizPastContainer');
+    pastMCQs.forEach((item, i) => {
+      qp.innerHTML += `<div class="q-card"><p><strong>${i+1}.</strong> ${item.q}</p><div class="q-options">${item.opts.map((o, j) => `<label><input type="radio" name="qp_${i}" value="${j}"/> ${o}</label>`).join('')}</div><div class="feedback" id="fb_qp_${i}"></div></div>`;
+    });
+    const qr = document.getElementById('quizRecountContainer');
+    recountMCQs.forEach((item, i) => {
+      qr.innerHTML += `<div class="q-card"><p><strong>${i+11}.</strong> ${item.q}</p><div class="q-options">${item.opts.map((o, j) => `<label><input type="radio" name="qr_${i}" value="${j}"/> ${o}</label>`).join('')}</div><div class="feedback" id="fb_qr_${i}"></div></div>`;
+    });
+    const qf = document.getElementById('quizFillContainer');
+    fillQuiz.forEach((item, i) => {
+      qf.innerHTML += `<div class="q-card"><strong>${i+16}.</strong> ${item.pre} <input type="text" id="qf_${i}" style="width:150px; display:inline-block;" placeholder="Verb 2"/> ${item.post}<div class="feedback" id="fb_qf_${i}"></div></div>`;
+    });
+  }
+  renderQuiz();
+
+  function getPredicate(score) {
+    if (score >= 90) return 'A (Sangat Baik)';
+    if (score >= 80) return 'B (Baik)';
+    if (score >= 75) return 'C (Cukup)';
+    return 'D (Perlu Bimbingan)';
+  }
+
+  function submitEvaluation() {
+    const name = document.getElementById('studentName').value.trim();
+    const cls = document.getElementById('studentClass').value;
+    if (!name) { alert('Mohon isi Nama Siswa terlebih dahulu!'); return; }
+
+    let correct = 0;
+    const totalAuto = pastMCQs.length + recountMCQs.length + fillQuiz.length;
+
+    pastMCQs.forEach((item, i) => {
+      const sel = document.querySelector(`input[name="qp_${i}"]:checked`);
+      const fb = document.getElementById(`fb_qp_${i}`);
+      if (sel && parseInt(sel.value) === item.ans) {
+        correct++; fb.className = 'feedback ok'; fb.textContent = '🎉 Benar! Hebat sekali.';
+      } else {
+        fb.className = 'feedback err'; fb.textContent = '💡 Belum tepat. ' + item.exp;
+      }
+    });
+
+    recountMCQs.forEach((item, i) => {
+      const sel = document.querySelector(`input[name="qr_${i}"]:checked`);
+      const fb = document.getElementById(`fb_qr_${i}`);
+      if (sel && parseInt(sel.value) === item.ans) {
+        correct++; fb.className = 'feedback ok'; fb.textContent = '🎉 Benar! Kerja bagus.';
+      } else {
+        fb.className = 'feedback err'; fb.textContent = '💡 Belum tepat. ' + item.exp;
+      }
+    });
+
+    fillQuiz.forEach((item, i) => {
+      const val = document.getElementById(`qf_${i}`).value.trim().toLowerCase();
+      const fb = document.getElementById(`fb_qf_${i}`);
+      if (val === item.ans) {
+        correct++; fb.className = 'feedback ok'; fb.textContent = '🎉 Benar!';
+      } else {
+        fb.className = 'feedback err'; fb.textContent = `💡 Jawaban yang tepat: "${item.ans}".`;
+      }
+    });
+
+    const quizScore = Math.round((correct / totalAuto) * 100);
+    const writing = document.getElementById('writingTask').value.trim();
+    const writingScore = writing.length >= 60 ? 90 : writing.length >= 25 ? 78 : 65;
+    const finalScore = Math.round((quizScore * 0.5) + (studentPracticeScore * 0.25) + (writingScore * 0.25));
+    const status = finalScore >= 75 ? 'Tuntas' : 'Belum Tuntas';
+    const predicate = getPredicate(finalScore);
+
+    const record = {
+      timestamp: new Date().toLocaleString('id-ID'),
+      name, cls, quizScore, practiceScore: studentPracticeScore, writingScore, finalScore, predicate, status
+    };
+
+    const records = getRecords();
+    records.push(record);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+
+    const sum = document.getElementById('quizSummary');
+    sum.className = finalScore >= 75 ? 'feedback ok' : 'feedback err';
+    sum.innerHTML = `✅ <strong>Evaluasi Selesai, ${name}!</strong><br/>Nilai Kuis: <strong>${quizScore}</strong> | Nilai Latihan: <strong>${studentPracticeScore}</strong> | Nilai Menulis: <strong>${writingScore}</strong> | <strong>Nilai Akhir: ${finalScore} (${predicate} – ${status})</strong>`;
+
+    sendToGoogleSheets(record);
+  }
+
+  function getRecords() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function renderReports() {
+    const records = getRecords();
+    const tbody = document.getElementById('reportTableBody');
+    tbody.innerHTML = '';
+    if (records.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted);">Belum ada data nilai siswa. Selesaikan kuis terlebih dahulu.</td></tr>`;
+    } else {
+      records.forEach((r, idx) => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${idx+1}</td>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.cls}</td>
+            <td>${r.quizScore}</td>
+            <td>${r.practiceScore}</td>
+            <td>${r.writingScore}</td>
+            <td><strong>${r.finalScore}</strong></td>
+            <td>${r.predicate}</td>
+            <td><span class="badge ${r.status === 'Tuntas' ? 'badge-green' : 'badge-red'}">${r.status}</span></td>
+          </tr>`;
+      });
+    }
+
+    // Teacher Stats
+    const scores = records.map(r => r.finalScore);
+    document.getElementById('statCount').textContent = records.length;
+    document.getElementById('statAvg').textContent = scores.length ? Math.round(scores.reduce((a,b)=>a+b,0)/scores.length) : 0;
+    document.getElementById('statMax').textContent = scores.length ? Math.max(...scores) : 0;
+    document.getElementById('statMin').textContent = scores.length ? Math.min(...scores) : 0;
+    document.getElementById('statPass').textContent = records.filter(r => r.status === 'Tuntas').length;
+    document.getElementById('statFail').textContent = records.filter(r => r.status !== 'Tuntas').length;
+  }
+
+  // EXPORT CSV & EXCEL
+  function exportCSV() {
+    const records = getRecords();
+    if (!records.length) { alert('Belum ada data untuk diunduh.'); return; }
+    let csv = "No,Nama Siswa,Kelas,Nilai Kuis,Nilai Latihan,Nilai Menulis,Nilai Akhir,Predikat,Status\n";
+    records.forEach((r, i) => {
+      csv += `${i+1},"${r.name}",${r.cls},${r.quizScore},${r.practiceScore},${r.writingScore},${r.finalScore},"${r.predicate}",${r.status}\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Rekap_Nilai_No_Littering_VIII.csv';
+    a.click();
+  }
+
+  function exportExcel() {
+    const records = getRecords();
+    if (!records.length) { alert('Belum ada data untuk diunduh.'); return; }
+    let table = `<table border="1"><tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Nilai Kuis</th><th>Nilai Latihan</th><th>Nilai Menulis</th><th>Nilai Akhir</th><th>Predikat</th><th>Status</th></tr>`;
+    records.forEach((r, i) => {
+      table += `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.cls}</td><td>${r.quizScore}</td><td>${r.practiceScore}</td><td>${r.writingScore}</td><td>${r.finalScore}</td><td>${r.predicate}</td><td>${r.status}</td></tr>`;
+    });
+    table += `</table>`;
+    const blob = new Blob([table], { type: 'application/vnd.ms-excel' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Rekap_Nilai_No_Littering_VIII.xls';
+    a.click();
+  }
+
+  function clearAllRecords() {
+    if (confirm('Hapus semua data nilai lokal di browser ini?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      renderReports();
+    }
+  }
+
+  // GOOGLE SHEETS INTEGRATION
+  function sendToGoogleSheets(record) {
+    if (GOOGLE_SCRIPT_URL.includes("MASUKKAN_URL")) return; // placeholder belum diganti
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(record)
+    }).catch(err => console.warn("Gagal mengirim ke Google Sheets:", err));
+  }
+
+  function sendLatestToGoogleSheets() {
+    const records = getRecords();
+    if (!records.length) { alert('Belum ada data siswa.'); return; }
+    if (GOOGLE_SCRIPT_URL.includes("MASUKKAN_URL")) {
+      alert('Silakan ganti variabel GOOGLE_SCRIPT_URL di dalam kode HTML dengan URL Web App Google Apps Script Anda.');
+      return;
+    }
+    sendToGoogleSheets(records[records.length - 1]);
+    alert('Data terbaru sedang dikirim ke Google Sheets!');
+  }
+
+  renderReports();
+</script>
+</body>
+</html>
